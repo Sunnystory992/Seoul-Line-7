@@ -107,7 +107,7 @@ h1,h2,h3,p{margin:0}
 }
 @media(max-height:550px) and (max-width:620px){
  #firstDrive,#firstDrive:has(~#straight:not([hidden])){bottom:calc(var(--bottom) + 11.95em)}
- #hud[data-coach] :is(#nowPlaying,#miniMap){display:none}
+ #hud[data-coach] :is(#miniMap){display:none}
 }
 @media(max-height:389px) and (max-width:620px){
  #firstDrive,#firstDrive:has(~#straight:not([hidden])){
@@ -153,7 +153,7 @@ h1,h2,h3,p{margin:0}
 .camStatus [data-icon]{color:var(--signal);filter:drop-shadow(0 1px 2px #0008)}
 #doorCam:enabled:is(:hover,:focus-visible) [data-icon=full]{color:var(--ink);background:var(--mint)}
 @media(max-width:620px) and (max-height:530px){
- #hud.monitoring #nowPlaying,#hud.monitoring #miniMap{display:none}
+ #hud.monitoring #miniMap{display:none}
  #hud.monitoring #notice{left:var(--pad);transform:none;max-width:48vw;bottom:calc(var(--bottom) + 12.6em);font-size:12px;gap:.45em;padding:.48em .6em}
  #hud.monitoring #noteIcon{display:none}
  #hud.monitoring #notice strong{font-size:1em}
@@ -1029,226 +1029,6 @@ radial-gradient(circle at 87% 72%,#ffffffc7 1.4px,transparent 2.9px);
 }
 
 
-/* Floating turntable. The label and the pressed bands turn together,
-   while the highlights, spindle and progress indicator stay in place. */
-#nowPlaying{
- --disc:5.55em;--keys:2.36em;--gap:.78em;
- position:absolute;right:max(var(--pad),env(safe-area-inset-right));top:calc(var(--top) + 3.86em);
- display:grid;grid-template-columns:var(--disc) minmax(0,1fr);grid-template-rows:auto var(--keys);
- column-gap:var(--gap);width:calc(var(--disc) + var(--gap) + 13.32em);isolation:isolate
-}
-#nowPlaying::before{
- content:"";position:absolute;inset:-2.05em -3.7em -2.07em -.38em;z-index:-1;
- background:linear-gradient(98deg,#192b350f,#05121d93 54%,#02101b80);
- backdrop-filter:blur(9px) saturate(.85);mask-image:radial-gradient(ellipse closest-side at 57% 50%,black 36%,transparent 99%)
-}
-#albumOpen{grid-area:1/1/3/3;display:grid;grid-template-columns:var(--disc) minmax(0,1fr);grid-template-rows:auto var(--keys);align-items:center;gap:0 var(--gap);
- text-align:left;min-width:0;color:white;border-radius:0}
-#albumOpen:active{transform:none}
-#albumOpen:focus-visible{outline:none}
-.turntable{grid-area:1/1/3/2;display:block;position:relative;width:var(--disc);height:var(--disc);border-radius:50%;filter:drop-shadow(0 .24em .44em #0208139e)}
-.vinyl{isolation:isolate;position:absolute;inset:5%;aspect-ratio:1;border-radius:50%;overflow:hidden;
- background:conic-gradient(from 29deg,#090c11,#171f26 19deg,#475665 36deg,#354251 43deg,#0b1016 66deg,
- #03070c 123deg,#172027 155deg,#080e16 180deg,#10151f 201deg,#4a5564 222deg,#192433 239deg,#05080d 262deg,#090d13 316deg,#161c23 337deg,#090c11);
- box-shadow:inset 0 0 0 1px #c2d6ed6b,inset 0 0 0 3px #0009,0 1px 4px #000d}
-.pressing,.vinyl::before,.vinyl::after{position:absolute;border-radius:50%;display:block}
-.vinyl::before{
- content:"";inset:4%;
- background:repeating-radial-gradient(closest-side,#ebf4ff1f 0 .5px,#02050940 1px 1.52px,transparent 1.86px 2.27px),
- radial-gradient(closest-side,transparent 64%,#090e1980 64% 66%,transparent 68% 81%,#070b117a 82% 84%,transparent 85%);
- box-shadow:0 0 0 1px #0009,inset 0 0 0 1px #f0faff17
-}
-.pressing{inset:0;
- background:conic-gradient(from 9deg,#f0e3ca17,transparent 18deg,transparent 165deg,#9dacbd18 169deg,transparent 209deg,transparent 357deg,#f0e3ca17);
- animation:vinyl-spin 7.2s linear infinite;animation-play-state:paused
-}
-.pressing img{position:absolute;inset:24%;width:52%;height:52%;object-fit:cover;border-radius:50%;
- box-shadow:0 0 0 1px #f9e7bf90,0 0 0 3px #05090daa,0 0 0 4px #b8cee536}
-.vinyl::after{content:"";inset:46.9%;background:radial-gradient(circle at 37% 19%,#fff,#b9c3ce 42%,#596168 70%);
- box-shadow:0 0 0 1px #161619,0 0 0 1.7px #fff7,0 1px 3px #0009}
-.on .pressing{animation-play-state:running}
-@keyframes vinyl-spin{to{transform:rotate(1turn)}}
-#nowPlaying .playMeter{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke:#e6f6ff52;stroke-width:1.37}
-#playedArc{stroke:var(--mint);stroke-width:2.82;stroke-linecap:round}
-.songTag{grid-area:1/2;display:block;min-width:0;padding-bottom:.25em;text-shadow:0 1px 2px #020912,0 1px 7px #01060ef2,0 0 16px #010714aa}
-.songTag b{display:block;font-size:1.065em;font-weight:700;letter-spacing:-.028em;white-space:normal;text-wrap:balance;line-height:1.16}
-.songTag small{display:flex;align-items:center;gap:.52em;color:#ffdda3;font-size:.787em;
- letter-spacing:-.01em;font-weight:600;line-height:1.3;margin-top:.25em}
-.equalizer{display:inline-flex;align-items:center;height:1.01em;gap:.133em;filter:drop-shadow(0 1px 2px #01101e)}
-.equalizer i{display:block;width:.148em;height:85%;border-radius:1em;background:currentColor;transform:scaleY(.21)}
-.on .equalizer i{animation:meter-bounce .88s alternate ease-in-out infinite}
-.on .equalizer i:nth-child(2){animation-delay:-.53s;height:106%}
-.on .equalizer i:nth-child(3){animation-delay:-.37s;height:98%}
-.on .equalizer i:last-child{animation-delay:-.72s;height:75%}
-@keyframes meter-bounce{0%,100%{transform:scaleY(.36)}36%{transform:scaleY(1)}66%{transform:scaleY(.62)}82%{transform:scaleY(.84)}}
-.miniTransport{grid-area:2/2/3/3;display:flex;align-items:center;justify-content:space-between;z-index:1;margin-left:-.44em;max-width:12em}
-.miniTransport button{width:var(--keys);height:var(--keys);border-radius:50%;position:relative}
-.miniTransport button svg{width:1.36em;height:1.36em;filter:drop-shadow(0 1px 2px #010710c9) drop-shadow(0 0 6px #01071080)}
-#miniPlay{color:#062e24;isolation:isolate}
-#miniPlay::before{content:"";position:absolute;inset:5%;border-radius:50%;background:linear-gradient(150deg,#bcffe0,var(--mint));
- box-shadow:inset 0 1px #fff8,0 1px 6px #00162666;z-index:-1}
-#miniPlay svg{filter:none;width:1.27em;height:1.27em}
-#miniQueue{margin-left:.44em}
-#miniQueue::before{content:"";position:absolute;left:-.54em;height:47%;width:1px;background:#edf9ff57;box-shadow:0 0 3px #0007}
-#miniQueue svg{width:1.22em;height:1.22em}
-#albumOpen:focus-visible .turntable{outline:2px solid var(--mint);outline-offset:2px}
-#albumOpen:focus-visible b,#albumOpen:hover b{color:var(--mint)}
-@media(hover:hover){
- .miniTransport button:hover{color:var(--mint);background:#defff22b}
- #miniPlay:hover::before{background:#d7ffee}
-}
-@media(max-width:940px),(max-height:620px){
- #nowPlaying{--disc:5.24em;--keys:2.42em;--gap:.56em;top:calc(var(--top) + 3.88em)}
- .songTag small{margin-top:.19em}
-}
-@media(max-width:620px){
- #nowPlaying{top:calc(var(--top) + 7.5em);width:min(52vw,19.3em);--disc:5.1em;--keys:2.4em}
- #top:has(#next.long)~#nowPlaying{margin-top:2.03em}
- .side-view #nowPlaying{top:calc(var(--top) + 14.42em)}
- #miniQueue{display:none}
- .miniTransport{justify-content:flex-start;gap:.37em;margin-left:0}
- .songTag b{font-size:.974em}
- .songTag small{font-size:.813em}
-}
-@media(max-width:389px){
- #nowPlaying{--disc:4.72em;--gap:.34em;--keys:2.24em}
- .miniTransport{gap:.17em}
- .songTag b{font-size:.955em}
- .songTag small{font-size:.804em;letter-spacing:-.04em}
- .songTag .equalizer{display:none}
-}
-@media(max-height:490px) and (min-width:621px){
- #nowPlaying{top:calc(var(--top) + 3.48em);--disc:4.92em;--keys:2.28em}
- .songTag b{font-size:.93em}
-}
-
-/* The expanded player floats on one frosted backdrop. */
-#musicDialog{width:min(58em,calc(100vw - 64px));height:min(51em,calc(100dvh - 48px));max-height:none;
- border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
-#musicDialog::backdrop{background:radial-gradient(ellipse at 27% 39%,#66462842,transparent 51%),
- linear-gradient(110deg,#0b1720d9,#07121dcf 56%,#04101bd1);backdrop-filter:blur(21px) saturate(.72)}
-.radioTitle,.musicHint,.trackTitle,.trackList,.musicLevel,.musicTransport{display:flex;align-items:center}
-.radioTitle{flex:none;gap:1em;padding:.2em 0 1.12em}
-.radioTitle small,.radioTitle h2{margin:0;line-height:1.18;display:block}
-.radioTitle .roundel{font-size:1.89em}
-.radioTitle small{font:bold .69em/1.22 Arial;color:var(--mint);letter-spacing:.155em;margin-bottom:.27em}
-.radioTitle h2{font-weight:900;font-size:1.68em;letter-spacing:-.05em}
-#albumClose{margin-left:auto;width:2.64em;height:2.64em;border-radius:50%;background:#d8f5ff10;border-color:#d8f5ff33}
-.radioBody{display:flex;flex-direction:column;min-height:0;flex:1}
-.record{display:grid;grid-template-columns:44% 51%;gap:.31em 5%;align-items:center;flex:none;
- grid-template-rows:auto auto auto auto;position:relative;isolation:isolate;padding:1.21em .77em 1.45em 0;border-top:1px solid #d3edf524}
-.jacketBox{position:relative;grid-area:1/1/5/2;width:min(100%,54dvh);aspect-ratio:1.73;justify-self:center;isolation:isolate}
-.jacketBox::before{content:"";position:absolute;inset:4% 0;border-radius:50%;background:#0104086b;filter:blur(1.33em);transform:translateY(7%)}
-.jacketBox .vinyl{inset:1% 0 auto auto;height:98%;box-shadow:inset 0 0 0 1px #d0e7ff75,inset 0 0 0 3px #020405e6,0 .69em 1.4em #03080e73}
-/* Keep the fine, stationary grooves separate from the spinning label
-   while the expanded player fades in. */
-.jacketBox .vinyl::before{inset:2%;transform:translateZ(0)}
-.jacketBox .pressing img{inset:28%;width:44%;height:44%}
-.jacketBox .vinyl::after{inset:48.16%}
-#jacket{position:relative;height:100%;aspect-ratio:1;display:block;object-fit:cover;box-shadow:.34em .21em 1em #000a,0 0 0 1px #deefff4a;border-radius:.2em}
-.jacketBox::after{position:absolute;content:"";inset:0 auto 0 0;aspect-ratio:1;pointer-events:none;border-radius:.2em;
- background:linear-gradient(90deg,#0004,#fffc 1%,#1914142e 2%,#fff1 3.5%,transparent 9%),linear-gradient(140deg,#fff1,transparent 66%,#0b111926);
- box-shadow:inset -1px -1px 1px #07112544,inset 0 1px #eefaff38}
-.recordInfo{grid-column:2;text-align:left;min-width:0}
-.trackMeta{display:flex;align-items:center;gap:.86em;font-weight:bold;font-size:.8em;color:#ffda9b;margin:.16em 0 .67em;line-height:1.25}
-#songNumber{letter-spacing:.09em}
-#myStyle{border-left:1px solid #ffda9b6e;padding-left:.86em;letter-spacing:.015em}
-.record h3{font-size:1.94em;line-height:1.12;font-weight:700;letter-spacing:-.034em;text-wrap:balance}
-.record p{font-size:1em;color:#d2dde4;line-height:1.44;margin-top:.36em}
-.seekLine{grid-column:2;display:grid;grid-template-columns:1fr auto;width:100%;margin:.31em 0 .05em}
-.seekLine time,.musicLevel output{font:bold .81em/1.2 Arial;color:#c7d7de}
-:is(#musicDialog,#mixer) input[type=range]{appearance:none;background:none;height:1.42em;accent-color:var(--mint);margin:0;width:100%;min-width:0;display:block}
-:is(#musicDialog,#mixer) input::-webkit-slider-runnable-track{height:.28em;border-radius:.22em;background:linear-gradient(to right,var(--mint) 0 var(--pct,0%),#415661 var(--pct,0%) 100%)}
-:is(#musicDialog,#mixer) input::-webkit-slider-thumb{appearance:none;background:#ecfff6;width:.827em;height:.827em;border-radius:50%;margin-top:-.274em;box-shadow:0 0 .6em #defdff37}
-:is(#musicDialog,#mixer) input::-moz-range-track{height:.28em;border-radius:.22em;background:#415661}
-:is(#musicDialog,#mixer) input::-moz-range-progress{height:.28em;background:var(--mint)}
-:is(#musicDialog,#mixer) input::-moz-range-thumb{background:#ecfff6;width:.827em;height:.827em;border:0;border-radius:50%}
-#seekSong{grid-column:1/-1}
-.musicTransport{grid-column:2;justify-content:center;gap:1.14em}
-.musicTransport button{height:2.83em;width:2.83em;color:#f4f6ff;border-radius:50%}
-.musicTransport button:is(:first-child,:last-child){color:#b7c9d4}
-.musicTransport button:is(:first-child,:last-child) svg{width:1.24em}
-.musicTransport button svg{width:1.55em;height:1.55em}
-.musicTransport button:hover{background:#b4e8d31a}
-.musicTransport button[aria-pressed=true]{color:var(--mint);background:#3d956f40}
-#playSong{width:3.33em;height:3.33em;border-radius:50%;background:var(--mint);color:var(--ink);box-shadow:0 0 1.74em #46fca02b}
-#playSong svg{width:1.67em;height:1.67em}
-#playSong:hover{background:#bdffdf}
-.musicLevel{grid-column:2;justify-self:center;gap:.61em;width:100%;max-width:21.5em;margin-top:.39em;font-weight:600;color:#d6e2e8;font-size:.865em;white-space:nowrap}
-.musicLevel [data-icon] svg{width:1.15em}
-.musicLevel input{flex:1}
-.musicLevel output{min-width:2.5em;text-align:right}
-.trackList{align-items:stretch;flex-direction:column;min-height:0;flex:1}
-.trackTitle{flex:none;gap:.68em;padding:.53em .12em .85em;border-bottom:1px solid var(--stroke);margin-bottom:.43em}
-.trackTitle [data-icon]{color:var(--mint)}
-#albumLength{margin-left:auto;color:#c6d4dd;font-size:.86em;font-weight:bold}
-#songs{position:relative;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,min-content);
- align-content:space-evenly;column-gap:2em;min-height:0;flex:1 0 0;overflow-y:auto;overscroll-behavior:contain;
- scrollbar-width:thin;scrollbar-color:#78959d transparent;touch-action:pan-y}
-#songs button{display:grid;grid-template-columns:1.39em 2.9em 1fr auto;gap:.8em;width:100%;padding:.55em .83em .55em .61em;
- align-items:center;border-left:.15em solid transparent;text-align:left;letter-spacing:-.024em;border-radius:0}
-#songs button:hover{background:#ffffff0e}
-#songs button:focus-visible{outline-offset:-2px}
-#songs button[aria-current=true]{color:var(--mint);background:linear-gradient(90deg,#49edab28,transparent);border-left-color:var(--mint)}
-#songs button>span:first-child,#songs time{font:.86em Arial;letter-spacing:.02em;color:#bacbd6}
-#songs button[aria-current=true]>span:first-child{font-weight:700;color:inherit}
-#songs b,#songs small{display:block;line-height:1.32}
-#songs b{font-size:1.055em;font-weight:700;letter-spacing:-.018em;white-space:normal;text-wrap:balance}
-#songs button>span:nth-child(3){min-width:0}
-#songs small{font-size:.815em;color:#bdcbd3;font-weight:500;margin-top:.19em}
-#songs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.2em;box-shadow:0 1px 3px #0007}
-.musicHint{justify-content:space-between;gap:.64em;color:#c0d1da;border-top:1px solid var(--stroke);padding:.97em .12em 0;margin-top:.6em;font-size:.843em;flex:none}
-.musicHint span:last-child{color:#ffd59c;white-space:nowrap}
-@media(max-width:840px),(max-height:710px){
- #musicDialog{font-size:clamp(12px,min(1.76vw,1.94dvh),14px);width:min(58em,calc(100vw - 42px));height:min(51em,calc(100dvh - 32px))}
- .musicTransport{gap:.85em}
- .record{gap:.16em 4%}
- .record h3{font-size:1.65em}
- #songs{column-gap:.68em}
- #songs button{gap:.63em}
-}
-@media(max-width:675px){
- #musicDialog{font-size:clamp(12px,3.56vw,15px);width:calc(100vw - 32px);height:min(61em,calc(100dvh - 42px))}
- .radioTitle{padding:0 0 1.06em;font-size:.9em}
- .record{grid-template-columns:34% minmax(0,1fr);gap:.4em 5%;padding:1.11em 0}
- .jacketBox{grid-area:1/1/3/2;width:100%;aspect-ratio:1.55}
- .record h3{font-size:1.35em}
- .record p{font-size:.825em}
- .trackMeta{font-size:.72em}
- .musicTransport,.musicLevel{grid-column:1/-1}
- .musicTransport{gap:clamp(.8em,4vw,1.67em);margin-top:.35em}
- .musicLevel{max-width:23em}
- #songs{display:flex;flex-direction:column}
- #songs button{flex:none;padding-block:.6em}
-}
-@media(max-height:550px){
- #musicDialog{font-size:12px;height:calc(100dvh - 26px);width:calc(100vw - 38px)}
- .radioTitle{font-size:.85em;padding:0 0 .73em}
- .record{grid-template-columns:30% minmax(0,1fr);gap:.12em 3%;padding:.77em 0}
- .recordInfo,.seekLine{grid-column:2}
- .record h3{font-size:1.37em}
- .trackMeta{display:none}
- .musicTransport button{width:2.55em;height:2.48em}
- #playSong{width:2.8em;height:2.8em}
- .musicHint{margin-top:.13em;padding-top:.5em}
- .seekLine{margin:0}
- .musicLevel{margin:0}
- .trackTitle{padding-bottom:.46em}
-}
-@media(max-height:550px) and (min-width:560px){
- .radioBody{display:grid;grid-template-columns:48% 49%;gap:3%;border-top:1px solid var(--stroke)}
- .record{grid-template-columns:36% minmax(0,1fr);gap:.3em 5%;border:0;align-content:center}
- .jacketBox{grid-area:1/1/3/2;width:100%;aspect-ratio:1.55}
- .musicTransport,.musicLevel{grid-column:1/-1;margin-top:.5em}
- #songs{display:flex;flex-direction:column}
- #songs button{flex:none}
-}
-@media(max-height:410px) and (max-width:559px),(max-height:295px){
- .radioBody{overflow:auto}
- .trackList{min-height:17em}
-}
-
-/* Audio controls share the playlist fader and the cab palette. */
 #mixer .summary{margin-bottom:.63em}
 #mixer .summary h3{font-size:1.19em;letter-spacing:-.035em}
 #resetLevels{margin-left:auto;padding:.6em .25em .6em .7em;font-size:.88em;gap:.42em;color:#b7cbd5}
@@ -1335,27 +1115,7 @@ radial-gradient(circle at 87% 72%,#ffffffc7 1.4px,transparent 2.9px);
       </button>
       <button id="mapFold" class="glass" title="미니맵 접기" aria-label="미니맵 접기 또는 펼치기" aria-expanded="true" aria-controls="mapExpand"><span data-icon="fold"></span><span data-icon="map"></span></button>
     </div>
-    <aside id="nowPlaying" aria-label="배경음악">
-      <button id="albumOpen" aria-label="겨울 플레이리스트 열기" aria-describedby="songName songKo" aria-haspopup="dialog" aria-controls="musicDialog" title="플레이리스트 (J)">
-        <span class="turntable" aria-hidden="true">
-          <span class="vinyl"><span class="pressing"><img id="miniJacket" alt=""></span></span>
-          <svg class="playMeter" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48"></circle>
-            <circle id="playedArc" cx="50" cy="50" r="48" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
-          </svg>
-        </span>
-        <span class="songTag">
-          <b id="songName" lang="en">Snowfall on Christmas Eve</b>
-          <small><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="songKo">첫눈 내리는 크리스마스</span></small>
-        </span>
-      </button>
-      <div class="miniTransport">
-        <button id="miniPrev" aria-label="이전 곡" title="이전 곡" data-icon="prev"></button>
-        <button id="miniPlay" aria-label="음악 재생" data-icon="play"></button>
-        <button id="miniSkip" aria-label="다음 곡" title="다음 곡" data-icon="next"></button>
-        <button id="miniQueue" aria-label="재생 목록 열기" aria-controls="musicDialog" aria-haspopup="dialog" title="재생 목록 (J)" data-icon="queue"></button>
-      </div>
-    </aside>
+    
     <div id="toast" class="glass" role="status" aria-live="polite"></div>
     <button id="doorCam" data-do="doorCamera" aria-label="출입문 화면 확대" title="객실 크게 보기 · Q 키로 복귀" hidden>
       <span class="camTag">객실 <b>CAM</b></span><span data-icon="full"></span>
@@ -1459,42 +1219,7 @@ radial-gradient(circle at 87% 72%,#ffffffc7 1.4px,transparent 2.9px);
   </div>
   <div class="chartKey"><button type="button" id="mapTrain" title="내 열차 위치로 이동" aria-label="내 열차 위치로 이동"><i aria-hidden="true"></i>내 열차</button><span>운행 구간</span><span id="exitKey" hidden>출입구</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
 </dialog>
-<dialog id="musicDialog" aria-labelledby="playlistTitle">
-  <div class="radioTitle">
-    <span class="roundel">7</span>
-    <div><small>SEOUL LINE 7 &nbsp; / &nbsp; WINTER MIX</small><h2 id="playlistTitle">겨울 플레이리스트</h2></div>
-    <button id="albumClose" class="minor" aria-label="플레이리스트 닫기" data-icon="close" title="닫기 (J)" autofocus></button>
-  </div>
-  <div class="radioBody">
-    <section class="record" aria-label="선택한 곡">
-      <div class="jacketBox">
-        <span class="vinyl" aria-hidden="true"><span class="pressing"><img id="albumLabel" alt=""></span></span>
-        <img id="jacket" alt="">
-      </div>
-      <section class="recordInfo" aria-live="polite" aria-atomic="true">
-        <div class="trackMeta"><span id="songNumber">01 / 10</span><span id="myStyle"></span></div>
-        <h3 id="mySong" lang="en"></h3><p id="mySongKo"></p>
-      </section>
-      <div class="seekLine">
-        <input type="range" id="seekSong" min="0" max="1000" step="1" value="0" aria-label="곡 재생 위치">
-        <time id="heard">0:00</time><time id="songLength"></time>
-      </div>
-      <div class="musicTransport">
-        <button id="randomOrder" data-icon="shuffle" title="무작위 재생" aria-label="무작위 재생" aria-pressed="false"></button>
-        <button id="prevSong" data-icon="prev" title="이전 곡" aria-label="이전 곡"></button>
-        <button id="playSong" data-icon="play" aria-label="음악 재생"></button>
-        <button id="nextSong" data-icon="next" title="다음 곡" aria-label="다음 곡"></button>
-        <button id="loopSong" data-icon="loop" title="한 곡 반복" aria-label="한 곡 반복" aria-pressed="false"></button>
-      </div>
-      <label class="musicLevel" for="albumLevel"><span data-icon="sound"></span>음악 음량<input id="albumLevel" min="0" max="100" type="range"><output id="levelValue" for="albumLevel"></output></label>
-    </section>
-    <section class="trackList">
-      <div class="trackTitle"><span data-icon="queue"></span><h3>재생 목록</h3><span id="albumLength"></span></div>
-      <div id="songs"></div>
-    </section>
-  </div>
-  <div class="musicHint"><span id="musicStatus" role="status"></span><span>운행 일시정지</span></div>
-</dialog>
+
 <dialog id="menu" aria-labelledby="menuTitle">
   <div class="panorama" aria-hidden="true"></div>
   <header>
@@ -1566,22 +1291,16 @@ radial-gradient(circle at 87% 72%,#ffffffc7 1.4px,transparent 2.9px);
           <input id="effectsLevel" type="range" min="0" max="100" value="100">
           <output for="effectsLevel">100%</output>
         </div>
-        <div class="channel">
-          <button type="button" class="muteChannel" data-mute="musicLevel" aria-label="배경음악 음소거" aria-pressed="false" data-icon="sound"></button>
-          <label for="musicLevel">배경음악<small>플레이리스트와 연동</small></label>
-          <input id="musicLevel" type="range" min="0" max="100" value="42">
-          <output for="musicLevel">42%</output>
-        </div>
       </div>
       <div class="config">
-        <label for="speak">한국어 안내방송<small>Fish Audio · AI 합성 음성</small></label><input type="checkbox" id="speak" checked>
-        <label for="autoMusic">출발할 때 음악 재생<small>주행 중 J 키로 플레이리스트 열기</small></label><input type="checkbox" id="autoMusic" checked>
-        <label for="showMusic">음악 플레이어 표시</label><input type="checkbox" id="showMusic" checked>
+        <label for="speak">안내방송<small>실제 방송 · 역 도착 및 출입문 닫힘</small></label><input type="checkbox" id="speak" checked>
+
+
       </div>
     </section>
     <section id="settings" hidden>
       <div class="config">
-        <label for="assist">정차 보조<small>속도 조절, 역 제동, 출입문 개폐 보조</small></label><input type="checkbox" id="assist" checked>
+        <label for="assist">정차 보조<small>속도 조절과 역 제동 보조 · 수동 운전 시 문은 직접 조작</small></label><input type="checkbox" id="assist" checked>
         <label for="dwell">시간표에 맞춰 정차<small>해제하면 자동으로 문을 닫을 때 남은 대기 시간을 건너뜁니다.</small></label><input type="checkbox" id="dwell" checked>
         <label for="quality">그래픽 품질</label>
         <select id="quality"><option value="0">성능 우선</option><option value="1" selected>표준</option><option value="2">고화질</option><option value="3">최고 화질 · 4K</option></select>
@@ -1616,22 +1335,29 @@ radial-gradient(circle at 87% 72%,#ffffffc7 1.4px,transparent 2.9px);
         <kbd>드래그</kbd><div>시선 이동 <small>휠로 확대 · 축소</small></div>
         <div><kbd>B</kbd><kbd>R</kbd></div><div>빗방울 · 와이퍼</div>
         <div><kbd>M</kbd><kbd>F</kbd></div><div>음소거 · 전체 화면</div>
-        <div><kbd>J</kbd></div><div>음악 플레이리스트 열기 · 닫기</div>
+
         <div><kbd>N</kbd></div><div>전체 노선 지도 · 지도 닫기</div>
         <div><kbd>L</kbd></div><div>노선 및 출발역 선택</div>
         <div><kbd>H</kbd><kbd>Esc</kbd></div><div>운행 정보 숨기기 · 메뉴 열기</div>
       </div>
-      <p class="footnote">직접 운전할 때는 역마다 다시 출발합니다. 정차 보조를 끄면 정지점에서 2.5 m 안에 멈춘 후 출입문도 직접 조작하세요.</p>
+      <p class="footnote">수동 운전은 정차 후 D 키나 문 열기 버튼으로 문을 엽니다. 승하차가 끝나면 D 키나 문 닫기 버튼을 누르세요. 닫힘 방송이 끝난 후 1초 뒤부터 문이 닫힙니다.</p>
     </section>
     <section id="about" hidden>
-      <h3>서울 7호선 · 도봉산 ↔ 굴포천 · 49개 역</h3>
-      <p>실제 역 순서를 따르며 선형과 역간 거리, 승강장, 차량은 모의 운전용입니다.</p>
-      <h3>노선과 지도</h3>
-      <p>노선도에서 역을 선택하면 선택한 역에서 다시 출발합니다.</p>
+      <h3>서울 7호선 · 도봉산 ↔ 굴포천</h3>
+      <p>710 도봉산부터 758 굴포천까지 49개 역을 양방향으로 운행합니다. 전 구간을 달리면 출발역을 제외하고 48회 정차합니다.</p>
+      <p>역 순서는 실제 노선을 따릅니다. 운전 연습용으로 구성한 선로와 거리, 시간표, 차량 및 역사 외관은 실제와 다를 수 있습니다.</p>
+      <h3>차내 안내방송 · 실제 방송</h3>
+      <p>49개 역에서 한국어에 이어 영어 안내가 나옵니다. 고속터미널·대림·남구로·가산디지털단지에서는 중국어와 일본어 안내도 이어집니다.</p>
+      <p>7호선 실제 방송 녹음 파일을 사용합니다. 파일에 표기된 성우는 한국어 강희선, 영어 제니퍼 클라이드입니다. 일부 역의 옛 이름과 부역명은 녹음 당시의 안내를 유지했습니다.</p>
+      <p>자동 운전은 문이 열리기 시작한 뒤 16초에 완전히 닫힙니다. 수동 운전은 문 열기와 닫기를 직접 조작합니다. 서울교통공사 5~8호선 출입문 닫힘 안내가 끝나면 1초 후에 문이 닫히기 시작합니다.</p>
+      <p><a href="announcements.html" target="_blank" rel="noopener">방송 보관함 · 원본 136개 듣기 ↗</a></p>
+      <h3>제작 및 자료 출처</h3>
+      <p>원작 · freeboxwork의 서울 지하철 운전 시뮬레이터<br>7호선 버전 · 운행 구간, 노선도, 역명 표시, 방송 및 출입문 동작 수정</p>
+      <h3>원작의 지도·지형 자료</h3>
       <p>서울교통공사 · 서울 열린데이터광장 · 공공데이터포털<br>국토교통부 브이월드 · 행정안전부 도로명주소 건물<br>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · ODbL · Geofabrik</p>
       <p class="legal">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA&#59; all rights reserved.</p>
-      <h3>장면과 소리</h3>
-      <p>Poly Haven · Kloppenheim 06 Pure Sky, Gravel Stones<br>ambientCG · Concrete046, Metal032 · CC0<br>승객 원형 3종 · Tripo Studio<br>배경음악 · Gemini 생성곡 10곡<br>앨범 재킷과 배경 아트 · OpenAI ImageGen<br>안내방송 · Fish Audio 강희선 지하철 안내방송 모델 (AI 합성)<br>서체 · Noto Sans CJK KR (OFL 1.1)</p>
+      <h3>원작의 그래픽과 서체</h3>
+      <p>Poly Haven · Kloppenheim 06 Pure Sky, Gravel Stones<br>ambientCG · Concrete046, Metal032 · CC0<br>승객 원형 3종 · Tripo Studio<br>배경 아트 · OpenAI ImageGen<br>서체 · Noto Sans CJK KR (OFL 1.1)</p>
       <details><summary>서체 라이선스</summary><pre id="fontLicense">This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
 
@@ -1769,7 +1495,7 @@ THE SOFTWARE.</pre></details>
   </footer>
 </dialog>
 
-<style>[data-do="routes"],#miniMap,#albumOpen,#miniQueue,#routePick{display:none!important}
+<style>[data-do="routes"],#miniMap,#routePick{display:none!important}
 #seven{position:fixed;z-index:99999;left:50%;top:7px;transform:translateX(-50%);background:#151c23ee;color:white;padding:7px 12px;border-radius:14px;font:13px system-ui;white-space:nowrap;border:1px solid #808a25}#seven select,#seven button{background:#737e00;color:white;padding:5px;border:0;border-radius:7px}</style>
 <details id="seven"><summary>⑦ 도봉산 → 굴포천 · 구간 변경</summary><a href="announcements.html" target="_blank" rel="noopener" style="display:block;color:#e7ef99;padding:10px 0">방송 보관함 ↗</a><button id="showLine">7호선 노선도 · N</button><p>모의 선형 · 방송 후보 48/48</p><select id="legs"><option value="0,1">도봉산 → 굴포천</option><option value="1,1">수락산 → 굴포천</option><option value="2,1">마들 → 굴포천</option><option value="3,1">노원 → 굴포천</option><option value="4,1">중계 → 굴포천</option><option value="5,1">하계 → 굴포천</option><option value="6,1">공릉 → 굴포천</option><option value="7,1">태릉입구 → 굴포천</option><option value="8,1">먹골 → 굴포천</option><option value="9,1">중화 → 굴포천</option><option value="10,1">상봉 → 굴포천</option><option value="11,1">면목 → 굴포천</option><option value="12,1">사가정 → 굴포천</option><option value="13,1">용마산 → 굴포천</option><option value="14,1">중곡 → 굴포천</option><option value="15,1">군자 → 굴포천</option><option value="16,1">어린이대공원 → 굴포천</option><option value="17,1">건대입구 → 굴포천</option><option value="18,1">자양 → 굴포천</option><option value="19,1">청담 → 굴포천</option><option value="20,1">강남구청 → 굴포천</option><option value="21,1">학동 → 굴포천</option><option value="22,1">논현 → 굴포천</option><option value="23,1">반포 → 굴포천</option><option value="24,1">고속터미널 → 굴포천</option><option value="25,1">내방 → 굴포천</option><option value="26,1">이수 → 굴포천</option><option value="27,1">남성 → 굴포천</option><option value="28,1">숭실대입구 → 굴포천</option><option value="29,1">상도 → 굴포천</option><option value="30,1">장승배기 → 굴포천</option><option value="31,1">신대방삼거리 → 굴포천</option><option value="32,1">보라매 → 굴포천</option><option value="33,1">신풍 → 굴포천</option><option value="34,1">대림 → 굴포천</option><option value="35,1">남구로 → 굴포천</option><option value="36,1">가산디지털단지 → 굴포천</option><option value="37,1">철산 → 굴포천</option><option value="38,1">광명사거리 → 굴포천</option><option value="39,1">천왕 → 굴포천</option><option value="40,1">온수 → 굴포천</option><option value="41,1">까치울 → 굴포천</option><option value="42,1">부천종합운동장 → 굴포천</option><option value="43,1">춘의 → 굴포천</option><option value="44,1">신중동 → 굴포천</option><option value="45,1">부천시청 → 굴포천</option><option value="46,1">상동 → 굴포천</option><option value="47,1">삼산체육관 → 굴포천</option><option value="48,-1">굴포천 → 도봉산</option><option value="47,-1">삼산체육관 → 도봉산</option><option value="46,-1">상동 → 도봉산</option><option value="45,-1">부천시청 → 도봉산</option><option value="44,-1">신중동 → 도봉산</option><option value="43,-1">춘의 → 도봉산</option><option value="42,-1">부천종합운동장 → 도봉산</option><option value="41,-1">까치울 → 도봉산</option><option value="40,-1">온수 → 도봉산</option><option value="39,-1">천왕 → 도봉산</option><option value="38,-1">광명사거리 → 도봉산</option><option value="37,-1">철산 → 도봉산</option><option value="36,-1">가산디지털단지 → 도봉산</option><option value="35,-1">남구로 → 도봉산</option><option value="34,-1">대림 → 도봉산</option><option value="33,-1">신풍 → 도봉산</option><option value="32,-1">보라매 → 도봉산</option><option value="31,-1">신대방삼거리 → 도봉산</option><option value="30,-1">장승배기 → 도봉산</option><option value="29,-1">상도 → 도봉산</option><option value="28,-1">숭실대입구 → 도봉산</option><option value="27,-1">남성 → 도봉산</option><option value="26,-1">이수 → 도봉산</option><option value="25,-1">내방 → 도봉산</option><option value="24,-1">고속터미널 → 도봉산</option><option value="23,-1">반포 → 도봉산</option><option value="22,-1">논현 → 도봉산</option><option value="21,-1">학동 → 도봉산</option><option value="20,-1">강남구청 → 도봉산</option><option value="19,-1">청담 → 도봉산</option><option value="18,-1">자양 → 도봉산</option><option value="17,-1">건대입구 → 도봉산</option><option value="16,-1">어린이대공원 → 도봉산</option><option value="15,-1">군자 → 도봉산</option><option value="14,-1">중곡 → 도봉산</option><option value="13,-1">용마산 → 도봉산</option><option value="12,-1">사가정 → 도봉산</option><option value="11,-1">면목 → 도봉산</option><option value="10,-1">상봉 → 도봉산</option><option value="9,-1">중화 → 도봉산</option><option value="8,-1">먹골 → 도봉산</option><option value="7,-1">태릉입구 → 도봉산</option><option value="6,-1">공릉 → 도봉산</option><option value="5,-1">하계 → 도봉산</option><option value="4,-1">중계 → 도봉산</option><option value="3,-1">노원 → 도봉산</option><option value="2,-1">마들 → 도봉산</option><option value="1,-1">수락산 → 도봉산</option></select> <button id="switch7">출발</button></details><style>
 #sevenMap{width:min(520px,94vw);height:80vh;padding:0;background:#101815;color:#fafcf5;border:1px solid #56624b;border-radius:20px;overflow:auto}
